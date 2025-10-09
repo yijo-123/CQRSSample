@@ -28,31 +28,31 @@ namespace CoreCQRS_0.Controllers
         [HttpGet]
         public async Task<IActionResult> CategoryList()
         {
-            
+
             return Ok(await _getCategoryQueryHandler.Handle());
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetCategory(int id)
         {
-            return Ok( await _getCategoryByIdQueryHandler.Handle(new GetCategoryByIdQuery(id)));
+            return Ok(await _getCategoryByIdQueryHandler.Handle(new GetCategoryByIdQuery(id)));
         }
-        [HttpPost]
-        public async Task<IActionResult> CreateCategory(CreateCategoryCommand command)
-        {
-            await _createCategoryCommandHandler.Handle(command);
-            return Ok("Veri ekleme basarılıdır");
-        }
-        [HttpPut]
-        public async Task<IActionResult> UpdateCategory(UpdateCategoryCommand command)
-        {
-            await _updateCategoryCommandHandler.Handle(command);
-            return Ok("Veri guncelleme basarılıdır");
-        }
-        [HttpDelete]
-        public async Task<IActionResult> RemoveCategory(int id)
-        {
-            await _removeCategoryCommandHandler.Handle(new RemoveCategoryCommand(id));
-            return Ok("Veri silme basarılıdır");
-        }
+        //[HttpPost]
+        //public async Task<IActionResult> CreateCategory(CreateCategoryCommand command)
+        //{
+        //    await _createCategoryCommandHandler.Handle(command);
+        //    return Ok("Veri ekleme basarılıdır");
+        //}
+        //[HttpPut]
+        //public async Task<IActionResult> UpdateCategory(UpdateCategoryCommand command)
+        //{
+        //    await _updateCategoryCommandHandler.Handle(command);
+        //    return Ok("Veri guncelleme basarılıdır");
+        //}
+        //[HttpDelete]
+        //public async Task<IActionResult> RemoveCategory(int id)
+        //{
+        //    await _removeCategoryCommandHandler.Handle(new RemoveCategoryCommand(id));
+        //    return Ok("Veri silme basarılıdır");
     }
 }
+
