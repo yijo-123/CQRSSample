@@ -9,5 +9,6 @@ namespace CoreCQRS_0.Models.ContextClasses
         {
         }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Author> Authors { get; set; }
     }
 }
